@@ -119,7 +119,7 @@ You can provide gitStream with a list of specific files to ignore for all automa
 ### Configuration Priority and Overrides
 You can provide any number of CM files and automations for gitStream to process and you can freely combine organization-level automations with automations inside individual repos. There are two important things you need to keep in mind when doing this.
 
-First, when a repository defines the same automation as an organization-level rule, the repository automation will take precedence and override the organization automation. The CM file name and the automation name must both match for this to take effect because gitStream identifies all automations based on a combination of both. For example, if you have a `gitstream.cm` file that contains an automation named `my_automation`, gitStream will identify that as `gitstream/my_automation`.
+First, when a repository defines the same automation as an organization-level rule, the repository automation will take precedence and override the organization automation. The CM file name and the automation name must both match for this to take effect because gitStream identifies all automations based on a combination of both. For example, if you have a `gitstream.cm` file that contains an automation named `my_automation`, gitStream will identify that as `gitstream/my_automation`. The exception is an organization-level file locked with [`config.enforce`](cm-file.md#configenforce): its automations can't be overridden, and a repository automation with the same identifier is ignored.
 
 Second, no priority is given to individual automations. Instead, gitStream collects all applicable automations for a given PR and processes them all at once.
 
