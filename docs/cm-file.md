@@ -67,7 +67,7 @@ When configured correctly, the `cm` repository directory structure should look l
 For each PR the following automation rules are applied:
 
 1. Repository level rules
-2. Organization-level rules, unless with the same identifier as a repository-level automation. Automations in an org-level file with [`config.enforce: true`](#configenforce) always run, and a repository-level automation with the same identifier is ignored.
+2. Organization-level rules, unless with the same identifier as a repository-level automation. Automations in an org-level file with [`config.enforce: true`](#configenforce) can't be overridden: a repository-level automation with the same identifier is ignored.
 
 When organization level rules are defined, then the CI/CD will be executed on the `cm` repository on behalf of the PR repository.
 
@@ -221,7 +221,7 @@ automations:
 
 When a file sets `enforce: true`:
 
-- Its automations always run when the file is evaluated on the PR (see the note below for exceptions). A repository-level automation with the same identifier (file name + automation name, for example `governance/org_security_review`) is ignored, including overrides such as `if: [false]`.
+- Its automations can't be overridden. A repository-level automation with the same identifier (file name + automation name, for example `governance/org_security_review`) is ignored, including overrides such as `if: [false]`. The org automation still runs only when its own `if` conditions and triggers match (see the note below for exceptions).
 - Repository-level automations with other identifiers keep running alongside the org rules.
 - The gitStream check summary lists each ignored repository rule and the org rule that locked it.
 - The lock is read from the `cm` repository's default branch only. A PR that removes `enforce` doesn't unlock anything until it merges.
