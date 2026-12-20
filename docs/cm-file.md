@@ -175,7 +175,7 @@ The `config` section in the `.cm` file is optional and specifies settings that a
 | ------------------------ | ---------------- | ------- | -------------- | ----------------------------------------------------------------------------------- |
 | `config`                 | Map              | -       | per `.cm` file | Root configuration section, applies to the automations defined in the current file. |
 | `config.admin.users`     | [String]         | `[]`    | `gitstream.cm` | List of admin users, identified by Git provider usernames.                          |
-| `config.enforce`         | Bool             | `false` | org-level `.cm` file | Lock every automation in this file so repository-level rules can't override it. |
+| `config.enforce`         | Bool             | `false` | org `.cm` file | Lock every automation in this file so repository-level rules can't override it.     |
 | `config.git_history_since` | String         | -       | per `.cm` file | Limit git history analysis to commits after the specified date (YYYY-MM-DD).       |
 | `config.ignore_files`    | [String]         | `[]`    | per `.cm` file | Files to exclude from consideration.                                                |
 | `config.user_mapping`    | [String: String] | `[]`    | per `.cm` file | Map Git user details to provider account names.                                     |
