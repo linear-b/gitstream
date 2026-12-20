@@ -15,7 +15,7 @@ Repository level rules are set by creating a special `.cm` directory in the repo
 
 Organization level rules are defined by creating a special repository named `cm` in the organization or group. In this repository, you can add CM automation files, which will apply to all the repositories that gitStream app is connected.
 
-**When organization level rules are defines, repository level automation shall take precedence and override organization automation when having the same identifier.** To prevent this for a specific org-level file, lock it with [`config.enforce`](#configenforce).
+**When organization level rules are defined, repository level automation shall take precedence and override organization automation when having the same identifier, unless the org-level file is locked with [`config.enforce`](#configenforce).**
 
 An automation identifier is a composition of the CM file name and the automation name. For example when `safe_changes` is defined in `gitstream.cm` then the automation identifier shall be `gitstream/safe_changes`
 
