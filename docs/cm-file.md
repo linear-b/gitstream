@@ -229,8 +229,7 @@ When a file sets `enforce: true`:
 
 !!! note
 
-    - `enforce` is honored only in the organization `cm` repository. If a repository-level `.cm` file sets it, gitStream ignores it and shows a warning in the check.
-    - The value must be a boolean. Any other value shows a validation error and the file is treated as unlocked.
+    - `enforce` is honored only in the organization `cm` repository, and its value must be a boolean. If a repository-level `.cm` file sets it, gitStream ignores it and shows a warning in the check. If the value isn't a boolean, gitStream shows a validation error. In both cases the file's rules are **not locked** until you fix the error.
     - `enforce` applies to the whole file. To lock only some org rules, put them in a separate file.
     - Automation names generated with `{% for %}` in a locked file are locked only when that file is evaluated on the PR. If it's skipped (for example, a draft PR without explicit triggers) or fails to parse, a repository rule with the same generated name still runs. Names written out in the file are always locked.
 
