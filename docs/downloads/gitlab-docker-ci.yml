@@ -5,8 +5,6 @@ stages:
 gitstream-job:
   stage: gitstream-main
   image: gitstream/rules-engine:latest
-  tags:
-    - REGISTERED-TAG
   only:
     variables:
       - $GITSTREAM_MAIN_JOB

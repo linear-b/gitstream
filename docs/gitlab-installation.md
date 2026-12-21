@@ -94,14 +94,10 @@ Once your gitStream configuration file is set up, you need a GitLab CI configura
     --8<-- "docs/downloads/gitlab-shell-ci.yml"
     ```
 
-=== "Self-Managed Runners - Docker"
-    **Self-Managed Runners**
-
-    First, [register the runner](https://docs.gitlab.com/runner/register/){:target="_blank"} with a tag, and use the named tag in the `.gitlab-ci.yml` file
-
+=== "Docker executor"
     **Docker executors**
 
-    The job runs inside the gitStream image, so no Docker-in-Docker service or privileged runner is needed. Use the tag created above in the workflow file `cm/.gitlab-ci.yml` instead `REGISTERED-TAG`
+    The job runs inside the gitStream image, so no Docker-in-Docker service or privileged runner is needed. If your runner only runs tagged jobs, add its tag to the job with `tags:`.
     ``` yaml+jinja
     --8<-- "docs/downloads/gitlab-docker-ci.yml"
     ```
