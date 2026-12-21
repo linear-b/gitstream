@@ -23,4 +23,4 @@ gitstream-job:
       # Fetch all branches so any base branch can be diffed; keep --shallow-since or this pulls full history.
       git fetch --no-tags --force --shallow-since="6 months ago" origin '+refs/heads/*:refs/heads/*'
       git checkout "$head_ref"
-    - cd "$CI_PROJECT_DIR" && CLIENT_PAYLOAD="$client_payload" DEBUG_MODE=true node /src/app.js
+    - cd "$CI_PROJECT_DIR" && CLIENT_PAYLOAD="$client_payload" DEBUG_MODE=false node /src/app.js
