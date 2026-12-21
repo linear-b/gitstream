@@ -97,7 +97,7 @@ Once your gitStream configuration file is set up, you need a GitLab CI configura
 === "Docker executor"
     **Docker executors**
 
-    The job runs inside the gitStream image, so no Docker-in-Docker service or privileged runner is needed. If your runner only runs tagged jobs, add its tag to the job with `tags:`.
+    The job runs inside the gitStream image (`gitstream/rules-engine` 1.0.247 or later, including in a private registry), so no Docker-in-Docker service or privileged runner is needed. If your runner only runs tagged jobs, add its tag to the job with `tags:`.
     ``` yaml+jinja
     --8<-- "docs/downloads/gitlab-docker-ci.yml"
     ```
