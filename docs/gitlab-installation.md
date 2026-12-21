@@ -126,7 +126,7 @@ Once your gitStream configuration file is set up, you need a GitLab CI configura
     - ...
     - docker pull YOUR-REGISTRY-URL/gitstream/rules-engine:latest
 	```
-	With the Docker executor template, change `image: YOUR-REGISTRY-URL/gitstream/rules-engine:latest` instead.
+	With the Docker executor template, replace `image: gitstream/rules-engine:latest` with `image: YOUR-REGISTRY-URL/gitstream/rules-engine:latest`.
 	The docker image can be pulled to your private repository from [DockerHub](https://hub.docker.com/r/gitstream/rules-engine){:target=_blank}.
 
 ## Connect gitStream in LinearB
