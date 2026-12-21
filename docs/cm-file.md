@@ -15,7 +15,7 @@ Repository level rules are set by creating a special `.cm` directory in the repo
 
 Organization level rules are defined by creating a special repository named `cm` in the organization or group. In this repository, you can add CM automation files, which will apply to all the repositories that gitStream app is connected.
 
-**When organization level rules are defines, repository level automation shall take precedence and override organization automation when having the same identifier.**
+**When organization level rules are defined, repository level automation shall take precedence and override organization automation when having the same identifier, unless the org-level file is locked with [`config.enforce`](#configenforce).**
 
 An automation identifier is a composition of the CM file name and the automation name. For example when `safe_changes` is defined in `gitstream.cm` then the automation identifier shall be `gitstream/safe_changes`
 
@@ -67,7 +67,7 @@ When configured correctly, the `cm` repository directory structure should look l
 For each PR the following automation rules are applied:
 
 1. Repository level rules
-2. Organization-level rules, unless with the same identifier as a repository-level automation
+2. Organization-level rules, unless with the same identifier as a repository-level automation. Automations in an org-level file with [`config.enforce: true`](#configenforce) can't be overridden: a repository-level automation with the same identifier is ignored.
 
 When organization level rules are defined, then the CI/CD will be executed on the `cm` repository on behalf of the PR repository.
 
@@ -77,7 +77,7 @@ By utilizing the following techniques, you can effectively combine and manage gl
 
 1. Global rules are defined in the configuration management `cm` repository and are applied to all repositories that are connected to gitStream.
 2. To exclude or run only on specific repositories from a global rule, you can use `triggers.include.repository` and `triggers.exclude.repository` in the `cm` file and add a list of the unwanted or wanted repositories respectfully.
-3. To override a global rule for specific automation in a repository, you can duplicate the rule (both the file and automation name) and place it in the desired repository. The locally defined rule will then take precedence over the global rule for that specific repository.
+3. To override a global rule for specific automation in a repository, you can duplicate the rule (both the file and automation name) and place it in the desired repository. The locally defined rule will then take precedence over the global rule for that specific repository, unless the global file is locked with [`config.enforce`](#configenforce).
 
 ### Controlling Organization-Level Rules per Repository
 
@@ -175,6 +175,7 @@ The `config` section in the `.cm` file is optional and specifies settings that a
 | ------------------------ | ---------------- | ------- | -------------- | ----------------------------------------------------------------------------------- |
 | `config`                 | Map              | -       | per `.cm` file | Root configuration section, applies to the automations defined in the current file. |
 | `config.admin.users`     | [String]         | `[]`    | `gitstream.cm` | List of admin users, identified by Git provider usernames.                          |
+| `config.enforce`         | Bool             | `false` | org `.cm` file | Lock every automation in this file so repository-level rules can't override it.     |
 | `config.git_history_since` | String         | -       | per `.cm` file | Limit git history analysis to commits after the specified date (YYYY-MM-DD).       |
 | `config.ignore_files`    | [String]         | `[]`    | per `.cm` file | Files to exclude from consideration.                                                |
 | `config.user_mapping`    | [String: String] | `[]`    | per `.cm` file | Map Git user details to provider account names.                                     |
@@ -196,6 +197,43 @@ This configuration is valid only when used in `.cm/gitstream.cm`, when defined i
 When you add a user to `config.admin.users` in your organization's `cm` repository, they are granted administrative privileges to CM changes across **every repository** in the organization. gitStream evaluates CM rules in the individual repository **and** your organization's `cm` repository to determine admin users.
 
 When you add a user to `config.admin.users` in your repository's `.cm/gitstream.cm` file, they are granted administrative privileges to CM changes within that specific repository. However, if an organization-level admin is already defined in your organization's `cm` repository, then the organization-level admin approval is required for that change to take effect.
+
+##### `config.enforce`
+
+Use `config.enforce` in an organization-level `.cm` file (in the `cm` repository) to lock every automation in that file. Repository teams can't override or disable a locked automation.
+
+```yaml+jinja title="cm repository → governance.cm"
+manifest:
+  version: 1.0
+
+config:
+  enforce: true
+
+automations:
+  org_security_review:
+    if:
+      - {{ files | match(regex=r/auth\//) | some }}
+    run:
+      - action: request-changes@v1
+        args:
+          comment: Changes to auth code require a security review.
+```
+
+When a file sets `enforce: true`:
+
+- Its automations can't be overridden. A repository-level automation with the same identifier (file name + automation name, for example `governance/org_security_review`) is ignored, including overrides such as `if: [false]`. The org automation still runs only when its own `if` conditions and triggers match (see the note below for exceptions).
+- Repository-level automations with other identifiers keep running alongside the org rules.
+- The gitStream check summary lists each ignored repository rule and the org rule that locked it.
+- The lock is read from the `cm` repository's default branch only. A PR that removes `enforce` doesn't unlock anything until it merges.
+- Org-level files without `enforce` keep today's behavior: a repository rule with the same identifier overrides them.
+
+!!! note
+
+    - `enforce` is honored only in the organization `cm` repository, and its value must be a boolean. If a repository-level `.cm` file sets it, gitStream ignores it and shows a warning in the check. If the value isn't a boolean, gitStream shows a validation error. In both cases the file's rules are **not locked** until you fix the error.
+    - `enforce` applies to the whole file. To lock only some org rules, put them in a separate file.
+    - Automation names generated with `{% for %}` in a locked file are locked only when that file is evaluated on the PR. If it's skipped (for example, a draft PR without explicit triggers) or fails to parse, a repository rule with the same generated name still runs. Names written out in the file are always locked.
+
+Combine `enforce` with [`config.admin.users`](#configadminusers) so that admins also review changes to the locked rules.
 
 ##### `config.ignore_files`
 
