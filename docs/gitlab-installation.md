@@ -94,6 +94,14 @@ Once your gitStream configuration file is set up, you need a GitLab CI configura
     --8<-- "docs/downloads/gitlab-shell-ci.yml"
     ```
 
+=== "Docker executor"
+    **Docker executors**
+
+    The job runs inside the gitStream image (`gitstream/rules-engine` 1.0.247 or later, including in a private registry), so no Docker-in-Docker service or privileged runner is needed. If your runner only runs tagged jobs, add its tag to the job with `tags:`.
+    ``` yaml+jinja
+    --8<-- "docs/downloads/gitlab-docker-ci.yml"
+    ```
+
 === "Self-Managed Runners - Kubernetes"
     **Self-Managed Runners**
 
@@ -118,6 +126,7 @@ Once your gitStream configuration file is set up, you need a GitLab CI configura
     - ...
     - docker pull YOUR-REGISTRY-URL/gitstream/rules-engine:latest
 	```
+	With the Docker executor template, replace `image: gitstream/rules-engine:latest` with `image: YOUR-REGISTRY-URL/gitstream/rules-engine:latest`.
 	The docker image can be pulled to your private repository from [DockerHub](https://hub.docker.com/r/gitstream/rules-engine){:target=_blank}.
 
 ## Connect gitStream in LinearB
